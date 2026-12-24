@@ -429,6 +429,8 @@
          עדכון יומי: לשנות כאן את הסימבול של מניית היום (LIVE_SYMBOL) ואת הכותרת.
          Daily update: change LIVE_SYMBOL here (one place) + the caption ticker.
          Data: CNBC public bars endpoint (5M, aggregated to 15M in browser), no API key.
+         CNBC Akamai may 403 some visitors; then a TradingView widget fallback loads
+         automatically (no ads, small logo) so candles always appear.
          Chart library: Apache ECharts (open source, no branding/ads). -->
       <div class="live-chart-box" id="live-chart">
       <h3>גרף חי — <span class="mono">LEN</span>, נרות <span id="live-chart-interval-label">15</span> דקות, מתעדכן</h3>
@@ -481,18 +483,49 @@
           ]
         },true);
       }
-      function load(){
+      var tvMode=false;
+      function tvFallback(){
+        // Only if CNBC data is blocked for this visitor: TradingView widget
+        // (free, no ads, small TradingView logo) so candles always show.
+        if(tvMode) return; tvMode=true;
+        statusEl.textContent='גרף חי · מתעדכן';
+        var el=document.getElementById('live-chart-canvas');
+        el.innerHTML='<div id="live-chart-tv" style="height:100%;width:100%"></div>';
+        function build(){
+          if(!window.TradingView) return;
+          new TradingView.widget({autosize:true,symbol:LIVE_SYMBOL,interval:String(intervalMin),
+            timezone:'Asia/Jerusalem',theme:'dark',style:'1',locale:'he_IL',
+            enable_publishing:false,allow_symbol_change:false,hide_side_toolbar:false,
+            container_id:'live-chart-tv'});
+        }
+        if(window.TradingView){build();return;}
+        var sc=document.createElement('script');
+        sc.src='https://s3.tradingview.com/tv.js'; sc.onload=build;
+        sc.onerror=function(){statusEl.textContent='הנתונים לא נטענו כרגע — ננסה שוב בעוד דקה';};
+        document.head.appendChild(sc);
+      }
+      function load(attempt){
+        if(tvMode){tvMode=false;tvFallback();return;}
+        attempt=attempt||0;
         var end=new Date(), start=new Date(Date.now()-5*864e5);
         var url='https://ts-api.cnbc.com/harmony/app/bars/'+encodeURIComponent(LIVE_SYMBOL)+'/5M/'+fmtDate(start)+'/'+fmtDate(end)+'/adjusted/EST5EDT.json';
-        fetch(url).then(function(r){return r.json();}).then(function(d){
+        if(attempt>0) url+='?t='+Date.now();
+        fetch(url,{cache:'no-store'}).then(function(r){
+          if(!r.ok) throw new Error('HTTP '+r.status); // Akamai 403 returns HTML
+          return r.json();
+        }).then(function(d){
           var raw=(d.barData&&d.barData.priceBars)||[];
           var bars=raw.map(function(b){return {time:b.tradeTimeinMills,open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0};})
                       .filter(function(b){return b.open>0;});
           if(!bars.length) throw new Error('no bars');
+          if(typeof echarts==='undefined') throw new Error('echarts missing');
           draw(aggregate(bars,intervalMin));
           var last=bars[bars.length-1];
           statusEl.textContent='עודכן '+new Date().toLocaleTimeString('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit'})+' · אחרון $'+last.close.toFixed(2);
-        }).catch(function(){statusEl.textContent='הנתונים לא נטענו כרגע — ננסה שוב בעוד דקה';});
+        }).catch(function(){
+          if(attempt<1){setTimeout(function(){load(attempt+1);},3000);}
+          else{tvFallback();}
+        });
       }
       function setIntervalMin(m){
         intervalMin=m;
@@ -504,7 +537,7 @@
       document.getElementById('live-btn-15').addEventListener('click',function(){setIntervalMin(15);});
       document.getElementById('live-btn-5').addEventListener('click',function(){setIntervalMin(5);});
       window.addEventListener('resize',function(){if(chart)chart.resize();});
-      load(); timer=setInterval(load,60000);
+      load(); timer=setInterval(function(){if(!tvMode)load();},60000);
     })();
       </script>
       <div class="license">
