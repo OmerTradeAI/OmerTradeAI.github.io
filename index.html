@@ -357,8 +357,8 @@
       <a href="#cbl-daily-pick">מניית היום</a>
       <a href="#live-chart">גרף חי</a>
       <a href="#signals">10 המניות של היום</a>
-      <a href="#past-signals">איתותים שעברו</a>
-      <a href="#sofi-track">מעקב פוזיציה</a>
+      <a href="#open-positions">מעקב פוזיציות פתוחות</a>
+      <a href="#past-signals">איתותים שחלפו — נסגרו</a>
       <a href="#robot">רובוט</a>
       <a href="#plans">תנאי קניית הרובוט</a>
       <a href="#legal">אזהרת סיכון</a>
@@ -376,18 +376,18 @@
           </div>
           <div class="past-total-box secondary">
             <span>ממוצע לאיתות</span>
-            <strong id="past-average-pct" class="pos">+3.60%</strong>
+            <strong id="past-average-pct" class="pos">+3.00%</strong>
             <small>הרווח/ההפסד הכולל חלקי מספר האיתותים</small>
           </div>
           <div class="past-total-box secondary">
             <span>מספר איתותים</span>
-            <strong id="past-total-count">5</strong>
-            <small id="past-total-breakdown">פגעו ביעד: 1 · 4 פתוחים · 1 נסגר</small>
+            <strong id="past-total-count">6</strong>
+            <small id="past-total-breakdown">פגעו ביעד: 1 · 5 פתוחים · 1 נסגר</small>
           </div>
           <div class="past-total-box secondary">
             <span>אחוזי פגיעה ביעד</span>
             <strong class="pos" style="direction:rtl">100%</strong>
-            <small>נסגרו ברווח: 1 מתוך 1 · נסגרו בהפסד: 0<br>פתוחות: 4 — כולן ברווח כרגע</small>
+            <small>נסגרו ברווח: 1 מתוך 1 · נסגרו בהפסד: 0<br>פתוחות: 5 — 4 ברווח ו־1 באפס כרגע</small>
           </div>
         </div>
   </div>
@@ -589,7 +589,7 @@
       <div class="card" style="border:2px solid var(--accent);box-shadow:var(--shadow)">
         <span class="tag-pill">מניות ואופציות באותו חלון</span>
         <h2>חלון מניות ואופציות</h2>
-        <p class="sub" style="margin-bottom:18px">החלון פותח את <strong>10 המניות של היום — אחת לכל סקיל</strong> — שמופיעות מתחתיו. כל מניה יכולה להיות מוצעת גם כאופציה על אותה מניה — קניית מניה, או פוט מגובה בסטופ המתאים, לפי האיתות. אחרי חלון זה מופיעות 10 המניות של הסקילים, לאחר מכן האיתותים שכבר חלפו ומעקב הפוזיציה, ובסוף רובוט המסחר ולאחריו תנאי קניית הרובוט.</p>
+        <p class="sub" style="margin-bottom:18px">החלון פותח את <strong>10 המניות של היום — אחת לכל סקיל</strong> — שמופיעות מתחתיו. כל מניה יכולה להיות מוצעת גם כאופציה על אותה מניה — קניית מניה, או פוט מגובה בסטופ המתאים, לפי האיתות. אחרי חלון זה מופיעות 10 המניות של הסקילים, לאחר מכן מעקב הפוזיציות הפתוחות, האיתותים שכבר חלפו — רק מניות שנסגרו, ובסוף רובוט המסחר ולאחריו תנאי קניית הרובוט.</p>
         <p style="margin:22px 0 0;font-weight:800;font-size:1.1rem">🔓 פתיחה של 10 מניות — 1 דולר · כל מניה בנפרד 0.25 דולר (25 סנט) · אפשר לפתוח 1 או יותר, וברגע שפותחים 4 — כל 10 המניות נפתחות</p>
         <p style="margin:14px 0 0"><button type="button" id="unlock-open" class="btn btn-primary" aria-expanded="false" aria-controls="unlock-pricing" style="font:inherit;font-weight:800;font-size:1.15rem;padding:16px 34px;cursor:pointer">🔓 פתיחה</button></p>
         <div id="unlock-pricing" hidden style="margin-top:22px">
@@ -626,15 +626,15 @@
   </section>
 
 
-<section id="past-signals" style="padding-top:0">
+<section id="open-positions" style="padding-top:0">
     <div class="wrap">
       <div class="card past-signals">
-        <span class="tag-pill">מעקב ביצועים</span>
-        <h2>האיתותים שכבר חלפו — נשארים מוצגים</h2>
-        <p class="sub" style="margin-bottom:20px">רשימת האיתותים הקודמים. האחוז מחושב <strong>מהכניסה ביום האיתות</strong> — ממחיר סגירת יום האיתות — ומתעדכן בדפדפן ישירות ממקור שוק עד היציאה מהפוזיציה. ביציאה האחוז נקבע לפי מחיר היציאה ומפסיק להשתנות, ומופיע סימן ברור: <strong>✅ נסגר ברווח</strong> עם האחוז שעשתה, או <strong>🛑 נסגר בסטופ</strong> עם האחוז. רווח והפסד מוצגים כמות שהם.</p>
-        <div class="past-legend" aria-label="מקרא מצב איתותים"><span class="past-badge profit">✅ נסגר ברווח +X%</span><span class="past-badge stop">🛑 נסגר בסטופ −X%</span><span class="past-badge open">● פתוח · מתעדכן</span></div>
+        <span class="tag-pill">מעקב פתוח</span>
+        <h2>מעקב פוזיציות פתוחות</h2>
+        <p class="sub" style="margin-bottom:20px">מניות שעדיין פתוחות ומתעדכנות. הן <strong>אינן</strong> מופיעות ב«האיתותים שכבר חלפו» — לשם מניה עוברת רק אחרי שהיא נסגרת, ברווח או בסטופ, והאחוז נקבע לפי מחיר היציאה.</p>
+        <div class="past-legend" aria-label="מקרא מצב פוזיציות פתוחות"><span class="past-badge open">● פתוח · מתעדכן</span></div>
         <div class="past-table-wrap">
-          <table class="past-table" aria-label="איתותים שעברו ורווח באחוזים מהכניסה ביום האיתות">
+          <table class="past-table" aria-label="פוזיציות פתוחות ורווח באחוזים מהכניסה ביום האיתות">
             <thead>
               <tr>
                 <th>תאריך האיתות / הכניסה</th>
@@ -647,15 +647,6 @@
               </tr>
             </thead>
             <tbody>
-              <tr class="past-signal-row" data-ticker="SOFI" data-signal-date="2026-12-16" data-entry-price="11.98" data-stop-price="12" data-target-price="14" data-close-type="profit" data-exit-price="13.39">
-                <td><time datetime="2026-12-16">16/12/2026</time><br><small>יום האיתות · נר פטיש</small></td>
-                <td><strong class="mono">SOFI</strong></td>
-                <td>קניית מניה / מכירת פוט 12</td>
-                <td class="mono">$11.98</td>
-                <td class="mono past-last">$13.39</td>
-                <td><strong class="past-pct pos">+11.77%</strong></td>
-                <td><span class="past-status past-badge profit">✅ נסגר ברווח +11.77%</span><br><small>נסגר 24/12/2026 במחיר $13.39</small></td>
-              </tr>
               <tr class="past-signal-row" data-ticker="PBR" data-signal-date="2026-12-21" data-entry-price="16.41" data-stop-price="16.20" data-target-price="17.97" data-close-type="" data-exit-price="">
                 <td><time datetime="2026-12-21">21/12/2026</time><br><small>יום האיתות</small></td>
                 <td><strong class="mono">PBR</strong></td>
@@ -692,10 +683,57 @@
                 <td><strong class="past-pct pos">+0.21%</strong></td>
                 <td><span class="past-status past-badge open">● פתוח · מתעדכן</span></td>
               </tr>
+              <tr class="past-signal-row" data-ticker="CBL" data-signal-date="2026-12-25" data-entry-price="45.98" data-stop-price="45.65" data-target-price="49.07" data-close-type="" data-exit-price="">
+                <td><time datetime="2026-12-25">25/12/2026</time><br><small>מניית היום</small></td>
+                <td><strong class="mono">CBL</strong></td>
+                <td>קניית מניה / מכירת פוט 45</td>
+                <td class="mono">$45.98</td>
+                <td class="mono past-last">$45.98</td>
+                <td><strong class="past-pct pos">+0.00%</strong></td>
+                <td><span class="past-status past-badge open">● פתוח · מתעדכן</span></td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <p class="past-note">עודכן לאחרונה: <span class="past-updated">24/12/2026 ~19:21 שעון ישראל · CNBC, נתון עלול להיות מעוכב</span>. SOFI: כניסה 16/12/2026 בסגירה $11.98, נסגרה 24/12/2026 במחיר $13.39, ✅ נסגר ברווח +11.77% קבוע. PBR מ־21/12/2026, כניסה $16.41, מחיר $16.44, +0.18% פתוח. WU מ־22/12/2026, כניסה $5.89, מחיר $6.10, +3.57% פתוח. NKE מ־23/12/2026, כניסה $32.58, מחיר $33.32, +2.27% פתוח. LEN מ־24/12/2026, כניסה $63.32, מחיר $63.45, +0.21% פתוח. סך הכול +18.00%, ממוצע +3.60% לאיתות, 5 איתותים: 4 פתוחים ו־1 נסגר. מידע לימודי בלבד — לא ייעוץ השקעות, לא המלצה ולא הבטחת רווח.</p>
+        <p class="past-note">עודכן לאחרונה: <span class="past-updated">24/12/2026 ~19:21 שעון ישראל · CNBC, נתון עלול להיות מעוכב</span>. PBR מ־21/12/2026, כניסה $16.41, מחיר $16.44, +0.18% פתוח. WU מ־22/12/2026, כניסה $5.89, מחיר $6.10, +3.57% פתוח. NKE מ־23/12/2026, כניסה $32.58, מחיר $33.32, +2.27% פתוח. LEN מ־24/12/2026, כניסה $63.32, מחיר $63.45, +0.21% פתוח. CBL מ־25/12/2026, כניסה $45.98, מחיר $45.98, +0.00% פתוח. סך הפתוחות +6.23%. מידע לימודי בלבד — לא ייעוץ השקעות, לא המלצה ולא הבטחת רווח.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="past-signals" style="padding-top:0">
+    <div class="wrap">
+      <div class="card past-signals">
+        <span class="tag-pill">מעקב ביצועים</span>
+        <h2>האיתותים שכבר חלפו — רק מניות שנסגרו</h2>
+        <p class="sub" style="margin-bottom:20px">כאן מופיעות <strong>רק מניות שנסגרו כבר</strong>. האחוז נקבע לפי מחיר היציאה ומפסיק להשתנות, עם סימן ברור: <strong>✅ נסגר ברווח</strong> עם האחוז שעשתה, או <strong>🛑 נסגר בסטופ</strong> עם האחוז. מניות שעדיין פתוחות נמצאות במעקב הפוזיציות הפתוחות שלמעלה, ועוברות לכאן רק אחרי הסגירה. מוצגות עד 10 האיתותים הסגורים האחרונים — כשנסגר איתות חדש הוא נכנס לרשימה, הישן ביותר יוצא, והרשימה מתעדכנת. רווח והפסד מוצגים כמות שהם.</p>
+        <div class="past-legend" aria-label="מקרא מצב איתותים שנסגרו"><span class="past-badge profit">✅ נסגר ברווח +X%</span><span class="past-badge stop">🛑 נסגר בסטופ −X%</span></div>
+        <div class="past-table-wrap">
+          <table class="past-table" aria-label="איתותים שחלפו — מניות שנסגרו בלבד, ורווח באחוזים מהכניסה ביום האיתות">
+            <thead>
+              <tr>
+                <th>תאריך האיתות / הכניסה</th>
+                <th>מניה</th>
+                <th>סוג עסקה</th>
+                <th>מחיר כניסה ביום האיתות</th>
+                <th>מחיר אחרון</th>
+                <th>רווח / הפסד מהכניסה</th>
+                <th>מצב</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="past-signal-row" data-ticker="SOFI" data-signal-date="2026-12-16" data-entry-price="11.98" data-stop-price="12" data-target-price="14" data-close-type="profit" data-exit-price="13.39">
+                <td><time datetime="2026-12-16">16/12/2026</time><br><small>יום האיתות · נר פטיש</small></td>
+                <td><strong class="mono">SOFI</strong></td>
+                <td>קניית מניה / מכירת פוט 12</td>
+                <td class="mono">$11.98</td>
+                <td class="mono past-last">$13.39</td>
+                <td><strong class="past-pct pos">+11.77%</strong></td>
+                <td><span class="past-status past-badge profit">✅ נסגר ברווח +11.77%</span><br><small>נסגר 24/12/2026 במחיר $13.39</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="past-note">SOFI: כניסה 16/12/2026 בסגירה $11.98, נסגרה 24/12/2026 במחיר $13.39, ✅ נסגר ברווח +11.77% קבוע. זו המניה היחידה שנסגרה עד כה. סך כל האיתותים (סגורות ופתוחות) +18.00%, ממוצע +3.00% לאיתות, 6 איתותים: 5 פתוחים ו־1 נסגר. מידע לימודי בלבד — לא ייעוץ השקעות, לא המלצה ולא הבטחת רווח.</p>
       </div>
     </div>
 
@@ -975,7 +1013,8 @@
     var lastEl = row.querySelector('.past-last');
     var pctEl = row.querySelector('.past-pct');
     var statusEl = row.querySelector('.past-status');
-    var updatedEl = document.querySelector('#past-signals .past-updated');
+    var sectionEl = row.closest('section');
+    var updatedEl = sectionEl ? sectionEl.querySelector('.past-updated') : null;
     function show(price, whenText) {
       if (!price || price <= 0 || !entry || entry <= 0) return;
       var pct = (price / entry - 1) * 100;
@@ -1022,7 +1061,7 @@
     setInterval(function () { trySource(0); }, 60000);
   });
 
-  // Total profit/loss across every signal stock in the past-signals list.
+  // Total profit/loss across every signal stock: open positions plus closed past signals.
   // The headline total is the sum of each signal's percent from its entry on the signal day;
   // the average is that total divided by the number of signals.
   (function () {
@@ -1041,24 +1080,26 @@
     }
     function recalc() {
       var rows = document.querySelectorAll('.past-signal-row');
-      var total = 0, counted = 0, open = 0, closed = 0;
+      var total = 0, counted = 0, open = 0, closed = 0, hit = 0;
       rows.forEach(function (row) {
         var pctEl = row.querySelector('.past-pct');
         var pct = pctEl ? parseFloat(pctEl.textContent.replace('%', '')) : NaN;
         if (isFinite(pct)) { total += pct; counted += 1; }
         var statusEl = row.querySelector('.past-status');
-        if (statusEl && (statusEl.classList.contains('profit') || statusEl.classList.contains('stop'))) closed += 1;
+        if (statusEl && statusEl.classList.contains('profit')) { closed += 1; hit += 1; }
+        else if (statusEl && statusEl.classList.contains('stop')) closed += 1;
         else open += 1;
       });
       paint(totalEl, total);
       paint(averageEl, counted ? total / counted : 0);
       countEl.textContent = String(rows.length);
-      breakdownEl.textContent = open + ' פתוחים · ' + closed + ' נסגרו';
+      breakdownEl.textContent = 'פגעו ביעד: ' + hit + ' · ' + open + ' פתוחים · ' + closed + ' נסגר';
     }
     recalc();
-    var table = document.querySelector('#past-signals .past-table');
-    if (table && window.MutationObserver) {
-      new MutationObserver(recalc).observe(table, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+    if (window.MutationObserver) {
+      document.querySelectorAll('#open-positions .past-table, #past-signals .past-table').forEach(function (table) {
+        new MutationObserver(recalc).observe(table, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+      });
     }
     setInterval(recalc, 5000);
   })();
