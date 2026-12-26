@@ -1,0 +1,14 @@
+name = "omertradeai-unlock"
+main = "worker.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+keep_vars = true
+
+[vars]
+PAYPAL_ENV = "sandbox"
+ALLOWED_ORIGIN = "https://omertradeai.github.io"
+TRIAL_FROM_EMAIL = "REPLACE_ME"
+
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "83fbb32a576a4d2fa0d686e5e7667985"
