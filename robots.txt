@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://omertradeai.github.io/sitemap.xml
