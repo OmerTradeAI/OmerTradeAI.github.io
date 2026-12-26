@@ -1143,5 +1143,51 @@
   }
 })();
 </script>
+
+  <!-- PayPal Checkout: payment auto-unlocks names via unlock server -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAQnvL5RgMmXscFA8KiBOTTUbo18m0neKZwarWORy6kfKf_L2o8qT4IG4-aiK3N-_jwmx1sAGrL5l2CoA&currency=USD&intent=capture"></script>
+  <script>
+  (function(){
+    var box=document.getElementById('unlock-pricing'); if(!box||!window.paypal) return;
+    var old=document.getElementById('signal-pay'); if(old) old.style.display='none';
+    var wrap=document.createElement('div'); wrap.style.marginTop='16px';
+    wrap.innerHTML='<p style="font-weight:700;margin:0 0 8px">בחרו אילו מניות לפתוח (בחירת 4 פותחת את כל 10):</p><div id="slot-picks" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="paypal-buttons" style="margin-top:14px;max-width:420px"></div><p id="pay-status" role="status" style="color:var(--muted)"></p>';
+    box.appendChild(wrap);
+    var picks=wrap.querySelector('#slot-picks');
+    document.querySelectorAll('.skill-window[data-slot]').forEach(function(w){
+      var slot=w.getAttribute('data-slot');
+      var name=(w.querySelector('h3')||{}).textContent||slot;
+      var lab=document.createElement('label');
+      lab.style.cssText='border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer';
+      lab.innerHTML='<input type="checkbox" value="'+slot+'"> '+name;
+      picks.appendChild(lab);
+    });
+    function selected(){return Array.prototype.map.call(picks.querySelectorAll('input:checked'),function(i){return i.value;});}
+    function planOf(n){return n>=4?'all':(n===3?'three':(n===2?'two':'one'));}
+    var status=wrap.querySelector('#pay-status');
+    paypal.Buttons({
+      createOrder:function(){
+        var sel=selected();
+        if(!sel.length){status.textContent='בחרו לפחות מניה אחת.'; return Promise.reject(new Error('none'));}
+        return fetch('https://omertradeai-unlock.omertradeai.workers.dev/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:planOf(sel.length),slots:sel})})
+          .then(function(r){return r.json();}).then(function(d){if(!d.id)throw new Error('order');return d.id;});
+      },
+      onApprove:function(data){
+        status.textContent='מעבד תשלום…';
+        return fetch('https://omertradeai-unlock.omertradeai.workers.dev/api/orders/'+data.orderID+'/capture',{method:'POST'})
+          .then(function(r){return r.json();})
+          .then(function(d){
+            if(!d.token)throw new Error('capture');
+            try{localStorage.setItem('ota_unlock_token',d.token);}catch(e){}
+            status.textContent='התשלום התקבל והשמות נפתחו למטה.';
+            if(window.otaApplyUnlock) window.otaApplyUnlock(d.token);
+            else location.reload();
+          })
+          .catch(function(){status.textContent='התשלום לא הושלם. נסו שוב.';});
+      },
+      onError:function(){status.textContent='התשלום לא הושלם. נסו שוב.';}
+    }).render('#paypal-buttons');
+  })();
+  </script>
 </body>
 </html>
