@@ -109,9 +109,6 @@
              display:grid; place-items:center; font-weight:900; font-size:1.15rem; margin-bottom:14px}
   .step h3{margin:0 0 8px; font-size:1.12rem}
   .step p{margin:0; color:var(--muted)}
-
-  /* pricing */
-  .pricing{background:var(--surface2)}
   .example-tag{display:inline-flex; align-items:center; gap:8px; background:var(--amber-soft); color:var(--amber);
                font-weight:800; font-size:.88rem; padding:7px 14px; border-radius:999px; margin-bottom:18px}
   .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch}
@@ -143,7 +140,6 @@
   .summary .sel{font-size:1.35rem; font-weight:900}
   .summary .total{font-size:1.9rem; font-weight:900; color:#2fe0c8; white-space:nowrap}
   .summary .note{color:#c4dcea; font-size:.92rem; max-width:30em; margin:4px 0 0}
-  .pay-btn{display:inline-block;background:var(--accent); color:#fff; border:0; border-radius:12px; padding:14px 26px; font-weight:800; cursor:pointer; text-decoration:none}
 
   /* compare */
   .compare{display:grid; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface)}
@@ -429,7 +425,7 @@
       <a href="#open-positions">Acompanhamento de posições abertas</a>
       <a href="#past-signals">Sinais passados — encerrados</a>
       <a href="#robot">Robô</a>
-      <a href="#plans">Condições de compra do robô</a>
+      <a href="#plans">Robô</a>
       <a href="#legal">Aviso de risco</a>
     </div>
   </div>
@@ -624,18 +620,6 @@
         <span class="tag-pill">Ações e opções na mesma janela</span>
         <h2>Janela de ações e opções</h2>
         <p class="sub" style="margin-bottom:18px">A janela abre a <strong>As 10 ações do dia — uma para cada método</strong> — que aparecem abaixo dela. Cada ação também pode ser oferecida como opção sobre a mesma ação — compra da ação, ou put garantida por caixa no stop adequado, conforme o sinal. Depois desta janela aparecem as 10 ações dos métodos, em seguida o acompanhamento das posições abertas, os sinais já passados — apenas ações encerradas — e, no fim, o robô de trading e depois dele as condições de compra do robô.</p>
-        <p style="margin:22px 0 0;font-weight:800;font-size:1.1rem">🔓 Abertura de 10 ações — 1 dólar · cada ação separadamente 0.25 dólar (25 centavos) · é possível abrir 1 ou mais, e no momento em que se abrem 4 — todas as 10 ações se abrem</p>
-        <p style="margin:14px 0 0"><button type="button" id="unlock-open" class="btn btn-primary" aria-expanded="false" aria-controls="unlock-pricing" style="font:inherit;font-weight:800;font-size:1.15rem;padding:16px 34px;cursor:pointer">🔓 Abrir</button></p>
-        <div id="unlock-pricing" hidden style="margin-top:22px">
-          <h3>Preço conforme quantidade</h3>
-          <p style="margin:0"><strong>Abertura de 10 ações — 1 dólar ($1) · cada ação separadamente — 0.25 dólar (25 centavos).</strong> É possível abrir 1 ou mais; no momento em que se abrem 4 ações, todas as 10 ações se abrem sem pagamento adicional.</p>
-          <p style="margin:16px 0 8px"><label for="signal-count"><strong>Quantas ações?</strong></label>
-          <input id="signal-count" type="number" min="1" max="4" value="4" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
-          <strong id="signal-price" aria-live="polite">Total: $1.00</strong></p>
-          <p id="unlock-note" style="margin:10px 0 0;color:var(--muted)">Abrir 4 ações por um dólar — e todas as 10 ações do dia se abrem, sem pagamento adicional.</p>
-          <p style="margin:18px 0 0"><a id="signal-pay" class="pay-btn" href="https://paypal.me/OmerTradeAI/1USD" target="_blank" rel="noopener">Pagamento e abertura no PayPal</a></p>
-          <p style="margin:10px 0 0;color:var(--muted)">O pagamento é feito pelo PayPal e os nomes abrem automaticamente logo após o pagamento: US$ 0,25 por ação; abrindo 4, US$ 1 por todas as 10.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -652,20 +636,11 @@
 <tr><th scope="row">Posições abertas</th><td>Entrada, último preço, porcentagem, ações até o encerramento</td></tr>
 <tr><th scope="row">Sinais encerrados</th><td>Porcentagem fixa pelo preço de saída, lucro ou stop</td></tr>
 <tr><th scope="row">Robô de trading</th><td>Transmissão ao vivo em breve</td></tr></tbody></table></section>
-<section id="signals" class="pricing">
+<section id="signals">
     <div class="wrap">
       <h2>As 10 ações do dia — uma para cada método</h2>
-      <p class="sub">Todos os dias escaneamos todo <strong>Os 10 métodos</strong>, e de cada método surge <strong>A ação dele</strong> — 10 ações por dia, cada uma dentro de <strong>janela do método dela, ordenada pela nota da maior para a menor</strong> na continuação do site. No topo de cada janela aparece <strong>nome do método, e dentro dela a ação que surgiu, bloqueada — o nome se abre após pagamento</strong>, com a data do sinal e o que fazer conforme o método. Os gráficos e preços serão abertos ao clicar em abrir acima quando fecharmos as janelas — abertura de 10 ações por 1 dólar, cada ação separadamente 0.25 dólar (25 centavos), é possível abrir 1 ou mais e, no momento em que se abrem 4, todas as 10 ações se abrem sem pagamento adicional. Em cada sinal aberto serão exibidos <strong>Separadamente: operação de ação (entrada · stop · venda) e abaixo operação de put garantida por caixa (strike · compromisso · saída)</strong>. Depois delas aparecem os sinais já passados e o acompanhamento da posição, e no fim o robô de trading e depois dele as condições de compra do robô.</p>
-      <p class="sub"><strong>O nome da ação está bloqueado e se abrirá após pagamento.</strong> Durante o período de testes a abertura é feita com código pessoal do administrador do site.</p>
-      <div id="trial-code-box" style="background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;line-height:1.7">
-        <p style="margin:0 0 10px"><strong>Durante o período de testes é possível pedir abertura automática ao administrador do site e ele enviará um código para período de teste de um mês a partir do registro. Para pedir: envie e-mail para<a href="mailto:omertradeai@gmail.com?subject=%D7%91%D7%A7%D7%A9%D7%AA%20%D7%A7%D7%95%D7%93%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%20OmerTradeAI">omertradeai@gmail.com</a> e a administradora do site aprovará e enviará e-mail de confirmação com código pessoal.</strong></p>
-        <label for="trial-code-input" style="display:block;font-weight:700;margin-bottom:6px">Código de abertura para período de teste</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <input id="trial-code-input" type="text" dir="ltr" autocomplete="one-time-code" placeholder="Digite o código de abertura" style="font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:min(260px,100%)">
-          <button type="button" id="trial-code-submit" class="btn btn-primary" style="font:inherit;font-weight:800;padding:10px 18px;cursor:pointer">Abrir com código</button>
-        </div>
-        <p id="trial-code-status" role="status" aria-live="polite" style="margin:10px 0 0;color:var(--muted)">O código é pessoal, válido por um mês a partir do registro, e será verificado no servidor de abertura; nenhum código fica salvo nesta página.</p>
-      </div>
+      <p class="sub">Todos os dias escaneamos todo <strong>Os 10 métodos</strong>, e de cada método surge <strong>A ação dele</strong> — 10 ações por dia, cada uma dentro de <strong>janela do método dela, ordenada pela nota da maior para a menor</strong> na continuação do site. No topo de cada janela aparece <strong>nome do método, e dentro dela a ação que surgiu, bloqueada — o nome está bloqueado</strong>, com a data do sinal e o que fazer conforme o método. Em cada sinal aberto serão exibidos <strong>Separadamente: operação de ação (entrada · stop · venda) e abaixo operação de put garantida por caixa (strike · compromisso · saída)</strong>. Depois delas aparecem os sinais já passados e o acompanhamento da posição, e no fim o robô de trading.</p>
+      <p class="sub"><strong>O nome da ação está bloqueado.</strong></p>
 <div class="card" style="border:3px solid var(--accent);margin:18px 0;padding:20px;text-align:center" aria-label="Taxa de sucesso de todos os sinais">
 <h3 style="font-size:1.5rem;margin:0 0 10px">Taxa de sucesso de todos os sinais</h3>
 <p style="font-size:1.15rem;margin:6px 0"><strong>Total +25,37%</strong> · média <strong>+1,49%</strong> por sinal</p>
@@ -834,7 +809,7 @@
   <section id="robot">
     <div class="wrap">
       <h2>Robô de trading automático</h2>
-      <p class="sub">Não é preciso comprar sinais para entrar no robô. Escolhe-se como ele trabalha, definem-se limites e começa-se com teste.</p>
+      <p class="sub">Escolhe-se como ele trabalha, definem-se limites e começa-se com teste.</p>
 <div class="hero" style="border-radius:12px;margin:0 0 26px">
   <div class="wrap hero-in" style="display:block;max-width:760px">
     <div class="hero-half hero-robot" id="robot-live">
@@ -873,14 +848,14 @@
         <article class="step"><div class="num">2</div><h3>Automático completo</h3><p>Entrada conforme preço e condições definidos antecipadamente, com stop, alvo e teto rígido de quantidade.</p></article>
         <article class="step"><div class="num">3</div><h3>Demo e teste</h3><p>Executar sem dinheiro real, verificar comportamento e resultados, e só então decidir se passar para conta real.</p></article>
       </div>
-      <p style="margin-top:24px"><a class="btn btn-primary" href="#plans">Para as condições de compra do robô</a></p>
+      <p style="margin-top:24px"><a class="btn btn-primary" href="#plans">Para o robô</a></p>
     </div>
   </section>
 
-  <section id="plans" class="pricing">
+  <section id="plans">
     <div class="wrap">
       <h2>Robô de trading</h2>
-      <p class="sub"><strong>As transmissões do robô começarão em breve.</strong> Aqui será exibida a transmissão ao vivo do robô em ação. Os detalhes de compra serão publicados depois.</p>
+      <p class="sub"><strong>As transmissões do robô começarão em breve.</strong> Aqui será exibida a transmissão ao vivo do robô em ação.</p>
     </div>
   </section>
 
@@ -908,49 +883,11 @@
 <footer>
   <div class="wrap foot-in">
     <span>OmerTradeAI · sinais diários e robô de trading automático</span>
-    <span>O pagamento é feito no PayPal. <a href="#legal"><strong>Aviso de risco: não é recomendação de investimento</strong></a></span>
+    <span><a href="#legal"><strong>Aviso de risco: não é recomendação de investimento</strong></a></span>
   </div>
 </footer>
 
 <script>
-  var buttons = document.querySelectorAll("[data-choose]");
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-choose");
-      document.querySelectorAll(".plan").forEach(function (card) {
-        card.classList.toggle("selected", card.getAttribute("data-plan") === key);
-      });
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      document.getElementById("sum-plan").textContent = PLANS[key].label;
-      document.getElementById("sum-price").textContent = PLANS[key].price;
-      var rp=document.getElementById("robot-pay"); if(rp&&typeof PLANS!=="undefined") rp.href=PLANS[key].url;
-    });
-  });
-  var unlockOpen = document.getElementById("unlock-open");
-  var unlockPricing = document.getElementById("unlock-pricing");
-  if (unlockOpen && unlockPricing) {
-    unlockOpen.addEventListener("click", function () {
-      var open = unlockPricing.hidden;
-      unlockPricing.hidden = !open;
-      unlockOpen.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-  var signalCount = document.getElementById("signal-count");
-  function updateSignalPrice() {
-    var n = Math.max(1, Math.min(4, parseInt(signalCount.value, 10) || 1));
-    var total = Math.min(n, 4) * 0.25;
-    document.getElementById("signal-price").textContent = "Total: $" + total.toFixed(2);
-    document.getElementById("signal-pay").href = "https://paypal.me/OmerTradeAI/" + total.toFixed(2) + "USD";
-    document.getElementById("unlock-note").textContent = n >= 4
-      ? "Abrir 4 ações por um dólar — e todas as 10 ações do dia se abrem, sem pagamento adicional."
-      : "Você abre " + n + " ações por 25 centavos cada. Ao abrir 4 ações por um dólar, todas as 10 ações do dia são abertas.";
-  }
-  if (signalCount) {
-    signalCount.addEventListener("input", updateSignalPrice);
-    updateSignalPrice();
-  }
 
   document.querySelectorAll('.tab-btn').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -1144,112 +1081,5 @@
   }
 </script>
 
-<script>
-(function(){
-  var API="https://omertradeai-unlock.omertradeai.workers.dev";
-  var input=document.getElementById("trial-code-input");
-  var btn=document.getElementById("trial-code-submit");
-  var status=document.getElementById("trial-code-status");
-  function showNames(names){
-    var opened=0;
-    document.querySelectorAll(".skill-window[data-slot]").forEach(function(el){
-      var name=names[el.getAttribute("data-slot")];
-      if(!name) return;
-      var box=el.querySelector(".hidden-stock");
-      if(box){
-        var score=box.querySelector(".skill-score");
-        box.textContent=name+" ";
-        if(score) box.appendChild(score);
-      }
-      var badge=el.querySelector(".lock-badge");
-      if(badge) badge.textContent="🔓 Aberto";
-      opened++;
-    });
-    return opened;
-  }
-  function unlockWithToken(token){
-    return fetch(API+"/api/unlock",{headers:{"Authorization":"Bearer "+token}})
-      .then(function(r){return r.json();})
-      .then(function(d){
-        if(d && d.names){
-          var n=showNames(d.names);
-          if(status) status.textContent="Código confirmado — "+n+" nomes de ações abertos.";
-          return true;
-        }
-        return false;
-      });
-  }
-  var saved=null;
-  try{ saved=localStorage.getItem("ota_unlock_token"); }catch(e){}
-  if(saved) unlockWithToken(saved).catch(function(){});
-  if(btn && input){
-    btn.addEventListener("click",function(){
-      var code=input.value.trim();
-      if(!code){ if(status) status.textContent="Digite o código de abertura."; return; }
-      btn.disabled=true;
-      if(status) status.textContent="Verificando o código…";
-      fetch(API+"/api/trial/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code})})
-        .then(function(r){return r.json();})
-        .then(function(d){
-          if(d && d.token){
-            try{ localStorage.setItem("ota_unlock_token",d.token); }catch(e){}
-            return unlockWithToken(d.token);
-          }
-          if(status) status.textContent="Código inválido ou expirado. Confira o código e tente de novo.";
-          return false;
-        })
-        .catch(function(){ if(status) status.textContent="Não foi possível verificar agora. Tente novamente em instantes."; })
-        .finally(function(){ btn.disabled=false; });
-    });
-    input.addEventListener("keydown",function(e){ if(e.key==="Enter") btn.click(); });
-  }
-})();
-</script>
-
-  <!-- PayPal Checkout: payment auto-unlocks names via unlock server -->
-  <script src="https://www.paypal.com/sdk/js?client-id=BAAQnvL5RgMmXscFA8KiBOTTUbo18m0neKZwarWORy6kfKf_L2o8qT4IG4-aiK3N-_jwmx1sAGrL5l2CoA&currency=USD&intent=capture"></script>
-  <script>
-  (function(){
-    var box=document.getElementById('unlock-pricing'); if(!box||!window.paypal) return;
-    var old=document.getElementById('signal-pay'); if(old) old.style.display='none';
-    var wrap=document.createElement('div'); wrap.style.marginTop='16px';
-    wrap.innerHTML='<p style="font-weight:700;margin:0 0 8px">Escolha quais ações abrir (escolher 4 abre todas as 10):</p><div id="slot-picks" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="paypal-buttons" style="margin-top:14px;max-width:420px"></div><p id="pay-status" role="status" style="color:var(--muted)"></p>';
-    box.appendChild(wrap);
-    var picks=wrap.querySelector('#slot-picks');
-    document.querySelectorAll('.skill-window[data-slot]').forEach(function(w){
-      var slot=w.getAttribute('data-slot');
-      var name=(w.querySelector('h3')||{}).textContent||slot;
-      var lab=document.createElement('label');
-      lab.style.cssText='border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer';
-      lab.innerHTML='<input type="checkbox" value="'+slot+'"> '+name;
-      picks.appendChild(lab);
-    });
-    function selected(){return Array.prototype.map.call(picks.querySelectorAll('input:checked'),function(i){return i.value;});}
-    function planOf(n){return n>=4?'all':(n===3?'three':(n===2?'two':'one'));}
-    var status=wrap.querySelector('#pay-status');
-    paypal.Buttons({
-      createOrder:function(){
-        var sel=selected();
-        if(!sel.length){status.textContent='Escolha pelo menos uma ação.'; return Promise.reject(new Error('none'));}
-        return fetch('https://omertradeai-unlock.omertradeai.workers.dev/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:planOf(sel.length),slots:sel})})
-          .then(function(r){return r.json();}).then(function(d){if(!d.id)throw new Error('order');return d.id;});
-      },
-      onApprove:function(data){
-        status.textContent='Processando pagamento…';
-        return fetch('https://omertradeai-unlock.omertradeai.workers.dev/api/orders/'+data.orderID+'/capture',{method:'POST'})
-          .then(function(r){return r.json();})
-          .then(function(d){
-            if(!d.token)throw new Error('capture');
-            try{localStorage.setItem('ota_unlock_token',d.token);}catch(e){}
-            status.textContent='Pagamento recebido e nomes abertos abaixo.';
-            if(window.otaApplyUnlock) window.otaApplyUnlock(d.token);
-            else location.reload();
-          })
-          .catch(function(){status.textContent='Pagamento não concluído. Tente novamente.';});
-      },
-      onError:function(){status.textContent='Pagamento não concluído. Tente novamente.';}
-    }).render('#paypal-buttons');
-  })();
-  </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aa440eb479c94314aa5df0378a4424cf"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
