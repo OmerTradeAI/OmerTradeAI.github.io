@@ -110,9 +110,6 @@
              display:grid; place-items:center; font-weight:900; font-size:1.15rem; margin-bottom:14px}
   .step h3{margin:0 0 8px; font-size:1.12rem}
   .step p{margin:0; color:var(--muted)}
-
-  /* pricing */
-  .pricing{background:var(--surface2)}
   .example-tag{display:inline-flex; align-items:center; gap:8px; background:var(--amber-soft); color:var(--amber);
                font-weight:800; font-size:.88rem; padding:7px 14px; border-radius:999px; margin-bottom:18px}
   .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch}
@@ -144,7 +141,6 @@
   .summary .sel{font-size:1.35rem; font-weight:900}
   .summary .total{font-size:1.9rem; font-weight:900; color:#2fe0c8; white-space:nowrap}
   .summary .note{color:#c4dcea; font-size:.92rem; max-width:30em; margin:4px 0 0}
-  .pay-btn{display:inline-block;background:var(--accent); color:#fff; border:0; border-radius:12px; padding:14px 26px; font-weight:800; cursor:pointer; text-decoration:none}
 
   /* compare */
   .compare{display:grid; gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--surface)}
@@ -428,7 +424,7 @@
       <a href="#open-positions">מעקב פוזיציות פתוחות</a>
       <a href="#past-signals">איתותים שחלפו — נסגרו</a>
       <a href="#robot">רובוט</a>
-      <a href="#plans">תנאי קניית הרובוט</a>
+      <a href="#plans">רובוט</a>
       <a href="#legal">אזהרת סיכון</a>
     </div>
   </div>
@@ -622,19 +618,7 @@
       <div class="card" style="border:2px solid var(--accent);box-shadow:var(--shadow)">
         <span class="tag-pill">מניות ואופציות באותו חלון</span>
         <h2>חלון מניות ואופציות</h2>
-        <p class="sub" style="margin-bottom:18px">החלון פותח את <strong>10 המניות של היום — אחת לכל סקיל</strong> — שמופיעות מתחתיו. כל מניה יכולה להיות מוצעת גם כאופציה על אותה מניה — קניית מניה, או פוט מגובה בסטופ המתאים, לפי האיתות. אחרי חלון זה מופיעות 10 המניות של הסקילים, לאחר מכן מעקב הפוזיציות הפתוחות, האיתותים שכבר חלפו — רק מניות שנסגרו, ובסוף רובוט המסחר ולאחריו תנאי קניית הרובוט.</p>
-        <p style="margin:22px 0 0;font-weight:800;font-size:1.1rem">🔓 פתיחה של 10 מניות — 1 דולר · כל מניה בנפרד 0.25 דולר (25 סנט) · אפשר לפתוח 1 או יותר, וברגע שפותחים 4 — כל 10 המניות נפתחות</p>
-        <p style="margin:14px 0 0"><button type="button" id="unlock-open" class="btn btn-primary" aria-expanded="false" aria-controls="unlock-pricing" style="font:inherit;font-weight:800;font-size:1.15rem;padding:16px 34px;cursor:pointer">🔓 פתיחה</button></p>
-        <div id="unlock-pricing" hidden style="margin-top:22px">
-          <h3>תמחור לפי כמות</h3>
-          <p style="margin:0"><strong>פתיחה של 10 מניות — 1 דולר ($1) · כל מניה בנפרד — 0.25 דולר (25 סנט).</strong> אפשר לפתוח 1 או יותר; ברגע שפותחים 4 מניות, כל 10 המניות נפתחות בלי תוספת תשלום.</p>
-          <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
-          <input id="signal-count" type="number" min="1" max="4" value="4" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
-          <strong id="signal-price" aria-live="polite">סך הכול: $1.00</strong></p>
-          <p id="unlock-note" style="margin:10px 0 0;color:var(--muted)">פותחים 4 מניות בדולר אחד — וכל 10 המניות של היום נפתחות, בלי תוספת תשלום.</p>
-          <p style="margin:18px 0 0"><a id="signal-pay" class="pay-btn" href="https://paypal.me/OmerTradeAI/1USD" target="_blank" rel="noopener">תשלום ופתיחה ב־PayPal</a></p>
-          <p style="margin:10px 0 0;color:var(--muted)">התשלום מתבצע ב־PayPal, והשמות נפתחים אוטומטית מיד אחרי התשלום: $0.25 למניה, ובפתיחת 4 — $1 לכל 10 המניות.</p>
-        </div>
+        <p class="sub" style="margin-bottom:18px">החלון פותח את <strong>10 המניות של היום — אחת לכל סקיל</strong> — שמופיעות מתחתיו. כל מניה יכולה להיות מוצעת גם כאופציה על אותה מניה — קניית מניה, או פוט מגובה בסטופ המתאים, לפי האיתות. אחרי חלון זה מופיעות 10 המניות של הסקילים, לאחר מכן מעקב הפוזיציות הפתוחות, האיתותים שכבר חלפו — רק מניות שנסגרו, ובסוף רובוט המסחר.</p>
       </div>
     </div>
   </section>
@@ -651,20 +635,11 @@
 <tr><th scope="row">מעקב פוזיציות פתוחות</th><td>מחיר כניסה, מחיר אחרון, אחוז מהכניסה, פעולות עד הסגירה</td></tr>
 <tr><th scope="row">איתותים סגורים</th><td>אחוז קבוע לפי מחיר היציאה, סגירה ברווח או בסטופ</td></tr>
 <tr><th scope="row">רובוט מסחר</th><td>שידור חי בקרוב</td></tr></tbody></table></section>
-<section id="signals" class="pricing">
+<section id="signals">
     <div class="wrap">
       <h2>10 המניות של היום — אחת לכל סקיל</h2>
-      <p class="sub">כל יום סורקים את כל <strong>10 הסקילים</strong>, ומכל סקיל עולה <strong>המניה שלו</strong> — 10 מניות ביום, כל אחת בתוך <strong>חלון הסקיל שלה, מסודרת לפי הציון מהגבוה לנמוך</strong> בהמשך האתר. בראש כל חלון מופיע <strong>שם הסקיל, ובתוכו המניה שעלתה, נעולה — השם נפתח לאחר תשלום</strong>, עם תאריך האיתות ומה עושים לפי השיטה. הגרפים והמחירים ייפתחו בלחיצה על פתיחה למעלה כשנסגור את החלונות — פתיחה של 10 מניות ב־1 דולר, כל מניה בנפרד 0.25 דולר (25 סנט), אפשר לפתוח 1 או יותר וברגע שפותחים 4 כל 10 המניות נפתחות בלי תוספת תשלום. בכל איתות שנפתח יוצגו <strong>בנפרד: מהלך מניה (כניסה · סטופ · מכירה) ומתחת מהלך פוט מגובה (סטרייק · התחייבות · יציאה)</strong>. לאחריהן מופיעים האיתותים שכבר חלפו ומעקב הפוזיציה, ובסוף רובוט המסחר ולאחריו תנאי קניית הרובוט.</p>
-      <p class="sub"><strong>שם המניה נעול וייפתח לאחר תשלום.</strong> בזמן ההרצה הפתיחה נעשית עם קוד אישי ממנהל האתר.</p>
-      <div id="trial-code-box" style="background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;line-height:1.7">
-        <p style="margin:0 0 10px"><strong>בזמן ההרצה ניתן לבקש פתיחה אוטומטית ממנהל האתר והוא ישלח קוד לתקופת ניסיון של חודש מרגע הרישום. לבקשה: שלחו מייל ל־<a href="mailto:omertradeai@gmail.com?subject=%D7%91%D7%A7%D7%A9%D7%AA%20%D7%A7%D7%95%D7%93%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%9F%20OmerTradeAI">omertradeai@gmail.com</a> ומנהלת האתר תאשר ותשלח אימייל אישור עם קוד אישי.</strong></p>
-        <label for="trial-code-input" style="display:block;font-weight:700;margin-bottom:6px">קוד פתיחה לתקופת ניסיון</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <input id="trial-code-input" type="text" dir="ltr" autocomplete="one-time-code" placeholder="הזינו קוד פתיחה" style="font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:min(260px,100%)">
-          <button type="button" id="trial-code-submit" class="btn btn-primary" style="font:inherit;font-weight:800;padding:10px 18px;cursor:pointer">פתיחה עם קוד</button>
-        </div>
-        <p id="trial-code-status" role="status" aria-live="polite" style="margin:10px 0 0;color:var(--muted)">הקוד אישי, תקף חודש מרגע הרישום, ויאומת בשרת הפתיחה; אין קוד שמור בדף זה.</p>
-      </div>
+      <p class="sub">כל יום סורקים את כל <strong>10 הסקילים</strong>, ומכל סקיל עולה <strong>המניה שלו</strong> — 10 מניות ביום, כל אחת בתוך <strong>חלון הסקיל שלה, מסודרת לפי הציון מהגבוה לנמוך</strong> בהמשך האתר. בראש כל חלון מופיע <strong>שם הסקיל, ובתוכו המניה שעלתה, נעולה — השם נעול</strong>, עם תאריך האיתות ומה עושים לפי השיטה. בכל איתות שנפתח יוצגו <strong>בנפרד: מהלך מניה (כניסה · סטופ · מכירה) ומתחת מהלך פוט מגובה (סטרייק · התחייבות · יציאה)</strong>. לאחריהן מופיעים האיתותים שכבר חלפו ומעקב הפוזיציה, ובסוף רובוט המסחר.</p>
+      <p class="sub"><strong>שם המניה נעול.</strong></p>
 <div class="card" style="border:3px solid var(--accent);margin:18px 0;padding:20px;text-align:center" aria-label="אחוזי הצלחה של כל האיתותים">
 <h3 style="font-size:1.5rem;margin:0 0 10px">אחוזי הצלחה של כל האיתותים</h3>
 <p style="font-size:1.15rem;margin:6px 0"><strong>סך הכול +25.37%</strong> · ממוצע <strong>+1.49%</strong> לאיתות</p>
@@ -833,7 +808,7 @@
   <section id="robot">
     <div class="wrap">
       <h2>רובוט מסחר אוטומטי</h2>
-      <p class="sub">לא חייבים לקנות איתותים כדי להיכנס לרובוט. בוחרים איך הוא עובד, מגדירים גבולות, ומתחילים בניסיון.</p>
+      <p class="sub">בוחרים איך הוא עובד, מגדירים גבולות, ומתחילים בניסיון.</p>
 <div class="hero" style="border-radius:12px;margin:0 0 26px">
   <div class="wrap hero-in" style="display:block;max-width:760px">
     <div class="hero-half hero-robot" id="robot-live">
@@ -872,14 +847,14 @@
         <article class="step"><div class="num">2</div><h3>אוטומטי מלא</h3><p>כניסה לפי מחיר ותנאים שהוגדרו מראש, עם סטופ, יעד ותקרת כמות קשיחה.</p></article>
         <article class="step"><div class="num">3</div><h3>דמו ובדיקה</h3><p>מריצים בלי כסף אמיתי, בודקים התנהגות ותוצאות, ורק אז מחליטים אם לעבור לחשבון אמיתי.</p></article>
       </div>
-      <p style="margin-top:24px"><a class="btn btn-primary" href="#plans">לתנאי קניית הרובוט</a></p>
+      <p style="margin-top:24px"><a class="btn btn-primary" href="#plans">לרובוט</a></p>
     </div>
   </section>
 
-  <section id="plans" class="pricing">
+  <section id="plans">
     <div class="wrap">
       <h2>רובוט המסחר</h2>
-      <p class="sub"><strong>שידורי הרובוט יתחילו בקרוב.</strong> כאן יוצג השידור החי של הרובוט בפעולה. פרטי הרכישה יפורסמו בהמשך.</p>
+      <p class="sub"><strong>שידורי הרובוט יתחילו בקרוב.</strong> כאן יוצג השידור החי של הרובוט בפעולה.</p>
     </div>
   </section>
 
@@ -907,49 +882,11 @@
 <footer>
   <div class="wrap foot-in">
     <span>OmerTradeAI · איתותים יומיים ורובוט מסחר אוטומטי</span>
-    <span>התשלום מתבצע ב־PayPal. <a href="#legal"><strong>אזהרת סיכון: לא ייעוץ השקעות</strong></a></span>
+    <span><a href="#legal"><strong>אזהרת סיכון: לא ייעוץ השקעות</strong></a></span>
   </div>
-<nav aria-label="עמודי האתר" style="text-align:center;padding:14px"><a href="/skills/">עשרת הסקילים</a> · <a href="/glossary/">מילון</a> · <a href="/picks/">ארכיון מניית היום</a> · <a href="/track-record/">מעקב תוצאות</a> · <a href="/how-it-works/">איך נבנה איתות</a> · <a href="/llms.txt">llms.txt</a> · <a href="/pricing.md">מחירים</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/privacy/">פרטיות</a></nav></footer>
+<nav aria-label="עמודי האתר" style="text-align:center;padding:14px"><a href="/skills/">עשרת הסקילים</a> · <a href="/glossary/">מילון</a> · <a href="/picks/">ארכיון מניית היום</a> · <a href="/track-record/">מעקב תוצאות</a> · <a href="/how-it-works/">איך נבנה איתות</a> · <a href="/llms.txt">llms.txt</a> · <a href="/terms/">תנאי שימוש</a> · <a href="/privacy/">פרטיות</a></nav></footer>
 
 <script>
-  var buttons = document.querySelectorAll("[data-choose]");
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.getAttribute("data-choose");
-      document.querySelectorAll(".plan").forEach(function (card) {
-        card.classList.toggle("selected", card.getAttribute("data-plan") === key);
-      });
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      document.getElementById("sum-plan").textContent = PLANS[key].label;
-      document.getElementById("sum-price").textContent = PLANS[key].price;
-      var rp=document.getElementById("robot-pay"); if(rp&&typeof PLANS!=="undefined") rp.href=PLANS[key].url;
-    });
-  });
-  var unlockOpen = document.getElementById("unlock-open");
-  var unlockPricing = document.getElementById("unlock-pricing");
-  if (unlockOpen && unlockPricing) {
-    unlockOpen.addEventListener("click", function () {
-      var open = unlockPricing.hidden;
-      unlockPricing.hidden = !open;
-      unlockOpen.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-  var signalCount = document.getElementById("signal-count");
-  function updateSignalPrice() {
-    var n = Math.max(1, Math.min(4, parseInt(signalCount.value, 10) || 1));
-    var total = Math.min(n, 4) * 0.25;
-    document.getElementById("signal-price").textContent = "סך הכול: $" + total.toFixed(2);
-    document.getElementById("signal-pay").href = "https://paypal.me/OmerTradeAI/" + total.toFixed(2) + "USD";
-    document.getElementById("unlock-note").textContent = n >= 4
-      ? "פותחים 4 מניות בדולר אחד — וכל 10 המניות של היום נפתחות, בלי תוספת תשלום."
-      : "נפתחות " + n + " מניות ב־25 סנט למניה. בפתיחת 4 מניות בדולר אחד נפתחות כל 10 המניות של היום.";
-  }
-  if (signalCount) {
-    signalCount.addEventListener("input", updateSignalPrice);
-    updateSignalPrice();
-  }
 
   document.querySelectorAll('.tab-btn').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -1143,112 +1080,5 @@
   }
 </script>
 
-<script>
-(function(){
-  var API="https://omertradeai-unlock.omertradeai.workers.dev";
-  var input=document.getElementById("trial-code-input");
-  var btn=document.getElementById("trial-code-submit");
-  var status=document.getElementById("trial-code-status");
-  function showNames(names){
-    var opened=0;
-    document.querySelectorAll(".skill-window[data-slot]").forEach(function(el){
-      var name=names[el.getAttribute("data-slot")];
-      if(!name) return;
-      var box=el.querySelector(".hidden-stock");
-      if(box){
-        var score=box.querySelector(".skill-score");
-        box.textContent=name+" ";
-        if(score) box.appendChild(score);
-      }
-      var badge=el.querySelector(".lock-badge");
-      if(badge) badge.textContent="🔓 פתוח";
-      opened++;
-    });
-    return opened;
-  }
-  function unlockWithToken(token){
-    return fetch(API+"/api/unlock",{headers:{"Authorization":"Bearer "+token}})
-      .then(function(r){return r.json();})
-      .then(function(d){
-        if(d && d.names){
-          var n=showNames(d.names);
-          if(status) status.textContent="הקוד אומת — נפתחו "+n+" שמות מניות.";
-          return true;
-        }
-        return false;
-      });
-  }
-  var saved=null;
-  try{ saved=localStorage.getItem("ota_unlock_token"); }catch(e){}
-  if(saved) unlockWithToken(saved).catch(function(){});
-  if(btn && input){
-    btn.addEventListener("click",function(){
-      var code=input.value.trim();
-      if(!code){ if(status) status.textContent="הזינו קוד פתיחה."; return; }
-      btn.disabled=true;
-      if(status) status.textContent="מאמת קוד…";
-      fetch(API+"/api/trial/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:code})})
-        .then(function(r){return r.json();})
-        .then(function(d){
-          if(d && d.token){
-            try{ localStorage.setItem("ota_unlock_token",d.token); }catch(e){}
-            return unlockWithToken(d.token);
-          }
-          if(status) status.textContent="הקוד לא תקף או שפג תוקפו. בדקו את הקוד ונסו שוב.";
-          return false;
-        })
-        .catch(function(){ if(status) status.textContent="לא הצלחנו לאמת כרגע. נסו שוב בעוד רגע."; })
-        .finally(function(){ btn.disabled=false; });
-    });
-    input.addEventListener("keydown",function(e){ if(e.key==="Enter") btn.click(); });
-  }
-})();
-</script>
-
-  <!-- PayPal Checkout: payment auto-unlocks names via unlock server -->
-  <script src="https://www.paypal.com/sdk/js?client-id=BAAQnvL5RgMmXscFA8KiBOTTUbo18m0neKZwarWORy6kfKf_L2o8qT4IG4-aiK3N-_jwmx1sAGrL5l2CoA&currency=USD&intent=capture"></script>
-  <script>
-  (function(){
-    var box=document.getElementById('unlock-pricing'); if(!box||!window.paypal) return;
-    var old=document.getElementById('signal-pay'); if(old) old.style.display='none';
-    var wrap=document.createElement('div'); wrap.style.marginTop='16px';
-    wrap.innerHTML='<p style="font-weight:700;margin:0 0 8px">בחרו אילו מניות לפתוח (בחירת 4 פותחת את כל 10):</p><div id="slot-picks" style="display:flex;flex-wrap:wrap;gap:8px"></div><div id="paypal-buttons" style="margin-top:14px;max-width:420px"></div><p id="pay-status" role="status" style="color:var(--muted)"></p>';
-    box.appendChild(wrap);
-    var picks=wrap.querySelector('#slot-picks');
-    document.querySelectorAll('.skill-window[data-slot]').forEach(function(w){
-      var slot=w.getAttribute('data-slot');
-      var name=(w.querySelector('h3')||{}).textContent||slot;
-      var lab=document.createElement('label');
-      lab.style.cssText='border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer';
-      lab.innerHTML='<input type="checkbox" value="'+slot+'"> '+name;
-      picks.appendChild(lab);
-    });
-    function selected(){return Array.prototype.map.call(picks.querySelectorAll('input:checked'),function(i){return i.value;});}
-    function planOf(n){return n>=4?'all':(n===3?'three':(n===2?'two':'one'));}
-    var status=wrap.querySelector('#pay-status');
-    paypal.Buttons({
-      createOrder:function(){
-        var sel=selected();
-        if(!sel.length){status.textContent='בחרו לפחות מניה אחת.'; return Promise.reject(new Error('none'));}
-        return fetch('https://omertradeai-unlock.omertradeai.workers.dev/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan:planOf(sel.length),slots:sel})})
-          .then(function(r){return r.json();}).then(function(d){if(!d.id)throw new Error('order');return d.id;});
-      },
-      onApprove:function(data){
-        status.textContent='מעבד תשלום…';
-        return fetch('https://omertradeai-unlock.omertradeai.workers.dev/api/orders/'+data.orderID+'/capture',{method:'POST'})
-          .then(function(r){return r.json();})
-          .then(function(d){
-            if(!d.token)throw new Error('capture');
-            try{localStorage.setItem('ota_unlock_token',d.token);}catch(e){}
-            status.textContent='התשלום התקבל והשמות נפתחו למטה.';
-            if(window.otaApplyUnlock) window.otaApplyUnlock(d.token);
-            else location.reload();
-          })
-          .catch(function(){status.textContent='התשלום לא הושלם. נסו שוב.';});
-      },
-      onError:function(){status.textContent='התשלום לא הושלם. נסו שוב.';}
-    }).render('#paypal-buttons');
-  })();
-  </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aa440eb479c94314aa5df0378a4424cf"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
